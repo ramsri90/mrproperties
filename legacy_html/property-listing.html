@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Sea-View Penthouse | Webb Heads</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E3A8A; /* Royal Blue */
+      --secondary: #D4AF37; /* Gold Accent */
+      --primary-light: #EFF6FF;
+      --accent: #10B981; /* Success Green */
+      --dark: #0F172A;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* NAV */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span { color: var(--secondary); }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      margin-left: auto;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      max-width: 1280px;
+      margin: 12px auto;
+      padding: 0 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .breadcrumb span {
+      color: var(--primary);
+    }
+
+    /* MAIN LAYOUT */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+    }
+
+    /* ===== LEFT COLUMN ===== */
+    .left-col {}
+
+    /* GALLERY */
+    .gallery {
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 280px 180px;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-main {
+      grid-row: 1/3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-main img,
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+      cursor: pointer;
+    }
+
+    .gallery-main:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-thumb {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-thumb:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, .6);
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .badge-sale {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-new {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* TITLE SECTION */
+    .title-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .title-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .prop-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+    }
+
+    .prop-location {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prop-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .prop-price-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 0;
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .btn:hover {
+      opacity: .9;
+    }
+
+    /* SECTIONS */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* DETAILS GRID */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .detail-item {}
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .detail-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-top: 4px;
+    }
+
+    /* AMENITIES */
+    .amenities-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .amenity {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .amenity-icon {
+      font-size: 16px;
+    }
+
+    /* ===== AREA INSIGHTS ===== */
+    .insight-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ins-tab {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .ins-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* INDEX DISPLAY */
+    .insight-panel {
+      display: none;
+    }
+
+    .insight-panel.active {
+      display: block;
+    }
+
+    .index-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .index-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .index-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .badge-good {
+      background: #e8f5e9;
+      color: var(--good);
+    }
+
+    .badge-medium {
+      background: #fff3e0;
+      color: var(--medium);
+    }
+
+    .badge-bad {
+      background: #ffebee;
+      color: var(--bad);
+    }
+
+    .meter-bar {
+      background: #e8e0d8;
+      border-radius: 4px;
+      height: 8px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .8s ease;
+    }
+
+    .fill-good {
+      background: linear-gradient(90deg, #66bb6a, #2e7d32);
+    }
+
+    .fill-medium {
+      background: linear-gradient(90deg, #ffa726, #f57c00);
+    }
+
+    .fill-bad {
+      background: linear-gradient(90deg, #ef5350, #c62828);
+    }
+
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .index-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .sub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sub-metric {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .sub-metric-val {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sub-metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .val-good {
+      color: var(--good);
+    }
+
+    .val-medium {
+      color: var(--medium);
+    }
+
+    .val-bad {
+      color: var(--bad);
+    }
+
+    /* CRIME RADAR VISUAL */
+    .crime-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .crime-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crime-label {
+      font-size: 13px;
+      color: var(--text);
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .crime-bar-wrap {
+      flex: 1;
+      background: #e8e0d8;
+      border-radius: 4px;
+      height: 6px;
+    }
+
+    .crime-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .crime-val {
+      font-size: 12px;
+      color: var(--muted);
+      width: 35px;
+      text-align: right;
+    }
+
+    /* WATER AVAILABILITY */
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .water-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .water-item-title {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .water-item-val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .water-item-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* NEARBY */
+    .nearby-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nearby-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nearby-icon {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    }
+
+    .nearby-info {}
+
+    .nearby-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .nearby-dist {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== RIGHT COLUMN ===== */
+    .right-col {}
+
+    .sticky-card {
+      position: sticky;
+      top: 72px;
+    }
+
+    .agent-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .agent-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .agent-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-light);
+    }
+
+    .agent-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .agent-title {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .agent-rating {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .contact-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .contact-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .contact-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .contact-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* EMI CARD */
+    .emi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .emi-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .emi-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .emi-row span:first-child {
+      color: var(--muted);
+    }
+
+    .emi-row span:last-child {
+      font-weight: 600;
+    }
+
+    .emi-total {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .emi-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* PRICE HISTORY */
+    .price-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 80px;
+      margin-top: 12px;
+    }
+
+    .price-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .price-bar {
+      width: 100%;
+      background: var(--primary-light);
+      border-radius: 4px 4px 0 0;
+      border-bottom: 2px solid var(--primary);
+      transition: height .5s;
+    }
+
+    .price-bar-label {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .price-bar-val {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .right-col {
+        order: -1;
+      }
+
+      .sticky-card {
+        position: static;
+      }
+
+      .gallery {
+        grid-template-rows: 220px 140px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .sub-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 220px;
+      }
+
+      .gallery-thumb {
+        display: none;
+      }
+
+      .title-top {
+        flex-direction: column;
+      }
+
+      .stats-row {
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        min-width: 50%;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+      }
+
+      .nearby-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .water-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">MR <span>PROPERTIES</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Buy</a></li>
+        <li><a href="#">Rent</a></li>
+        <li><a href="#">New Projects</a></li>
+        <li><a href="#">Post Property</a></li>
+      </ul>
+      <button class="nav-cta btn">My Account</button>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    Home &gt; Vizag &gt; Madhurawada &gt; <span>2 BHK Flat in Madhurawada</span>
+  </div>
+
+  <div class="main">
+    <!-- ===== LEFT ===== -->
+    <div class="left-col">
+
+      <!-- GALLERY -->
+      <div class="gallery">
+        <div class="gallery-main">
+          <div class="badge-row">
+            <span class="badge badge-sale">For Sale</span>
+            <span class="badge badge-new" style="background:var(--accent)">Verified</span>
+          </div>
+          <img src="images/rajeswari-main.jpg"
+            alt="Rajeswari Residency Exterior" />
+        </div>
+        <div class="gallery-thumb">
+          <img src="images/rajeswari-living.jpg"
+            alt="Living Room" />
+        </div>
+        <div class="gallery-thumb" style="position:relative">
+          <img src="images/rajeswari-kitchen.jpg"
+            alt="Modular Kitchen" />
+          <div class="gallery-overlay">+6 Photos</div>
+        </div>
+      </div>
+
+      <!-- TITLE -->
+      <div class="title-section" style="border: 1px solid var(--border); padding: 32px;">
+        <div class="title-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="background:var(--secondary); color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:4px; text-transform:uppercase;">Verified by MR Properties</span>
+              <span style="font-size:12px; color:var(--muted); font-weight:500;">Posted 2 days ago</span>
+            </div>
+            <div class="prop-name" style="font-size: 28px; font-weight: 800;">2 BHK Flat for Sale in Srimukha Avenue</div>
+            <div class="prop-location">📍 Srimukha Avenue, Madhurawada, Visakhapatnam</div>
+            <div style="font-size:13px; color:var(--accent); font-weight:600; margin-top:10px; display:flex; align-items:center; gap:8px;">
+              <span style="display:inline-block; width:10px; height:10px; background:var(--accent); border-radius:50%; box-shadow: 0 0 8px var(--accent);"></span>
+              14 people viewed this in the last 24 hours
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div class="prop-price" style="color:var(--primary); font-size: 32px; font-weight: 800;">₹45.00 Lac</div>
+            <div class="prop-price-sub">₹4,285 / sq ft | Price Negotiable</div>
+          </div>
+        </div>
+        <div class="stats-row" style="background: var(--primary-light); border-radius: 12px; padding: 20px; border: none; margin-top: 24px;">
+          <div class="stat">
+            <div class="stat-val">2</div>
+            <div class="stat-label">Bedrooms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">2</div>
+            <div class="stat-label">Bathrooms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">1,050</div>
+            <div class="stat-label">Sq Ft</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">0-1 Yr</div>
+            <div class="stat-label">Property Age</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">3rd</div>
+            <div class="stat-label">Floor</div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary">📞 Contact Agent</button>
+          <button class="btn btn-wa">💬 WhatsApp</button>
+          <button class="btn btn-outline">🔖 Save</button>
+          <button class="btn btn-outline">↗ Share</button>
+        </div>
+      </div>
+
+      <!-- PROPERTY DETAILS -->
+      <div class="card">
+        <div class="card-title">Property Details</div>
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-label">Type</div>
+            <div class="detail-val">Residential Apartment</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Status</div>
+            <div class="detail-val">Ready to Move</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Facing</div>
+            <div class="detail-val">East Facing</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Furnishing</div>
+            <div class="detail-val">Furnished</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Parking</div>
+            <div class="detail-val">1 Open Car Park</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Floor</div>
+            <div class="detail-val">3rd of 15 Floors</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Society</div>
+            <div class="detail-val">Srimukha Avenue</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Ownership</div>
+            <div class="detail-val">Freehold / Approved</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">RERA ID</div>
+            <div class="detail-val">P51900012345</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="card">
+        <div class="card-title">About this Property</div>
+        <p style="font-size:15px;line-height:1.8;color:#444;">This beautiful 2 BHK flat in Madhurawada, Visakhapatnam is situated in <strong>Srimukha Avenue</strong>, an excellent and peaceful community. The flat has a 40.0 Feet wide facing road, ensuring good accessibility and ventilation.</p>
+        <p style="font-size:15px;line-height:1.8;color:#444;margin-top:12px;">Containing 2 bedroom(s) and well-designed spaces, this flat is spread over an area of 1050 sq.ft. The residential building has 15 floors in total and the flat for sale is located on the <strong>3rd floor</strong>. The property comes fully furnished with quality woodwork already done, making it ready to move in.</p>
+        <p style="font-size:15px;line-height:1.8;color:#444;margin-top:12px;">The flat offers a comfortable lifestyle with essential amenities including full power backup (generator), lift, and open car parking. There are no water problems in this locality, with 24x7 water supply available from borewell and tank sources. The community is well-maintained and provides a peaceful living environment.</p>
+      </div>
+
+      <!-- AMENITIES -->
+      <div class="card">
+        <div class="card-title">Features & Amenities</div>
+        <div class="amenities-grid">
+          <div class="amenity"><span class="amenity-icon">🛗</span> Lift(s)</div>
+          <div class="amenity"><span class="amenity-icon">🛠️</span> Maintenance Staff</div>
+          <div class="amenity"><span class="amenity-icon">🌳</span> Park</div>
+          <div class="amenity"><span class="amenity-icon">🅿️</span> Visitor Parking</div>
+          <div class="amenity"><span class="amenity-icon">💧</span> Municipal Water</div>
+          <div class="amenity"><span class="amenity-icon">🚰</span> Borewell/Tank</div>
+          <div class="amenity"><span class="amenity-icon">🔒</span> 24/7 Security</div>
+          <div class="amenity"><span class="amenity-icon">📹</span> CCTV Surveillance</div>
+          <div class="amenity"><span class="amenity-icon">🛹</span> Play Area</div>
+          <div class="amenity"><span class="amenity-icon">🚲</span> Bike Parking</div>
+        </div>
+      </div>
+
+      <!-- ===== AREA INSIGHTS ===== -->
+      <div class="card">
+        <div class="card-title">Area Insights</div>
+        <div class="insight-tabs">
+          <div class="ins-tab active" onclick="switchTab('crime',this)">🚔 Crime Rate</div>
+          <div class="ins-tab" onclick="switchTab('air',this)">💨 Air Quality</div>
+          <div class="ins-tab" onclick="switchTab('water',this)">💧 Water Quality</div>
+          <div class="ins-tab" onclick="switchTab('avail',this)">🏗 Accessibility</div>
+        </div>
+
+        <!-- CRIME -->
+        <div class="insight-panel active" id="panel-crime">
+          <div class="index-card">
+            <div class="index-header">
+              <div class="index-name">Crime Safety Index — Altamount Road</div>
+              <span class="index-badge badge-good">Low Risk · 82/100</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill fill-good" style="width:82%"></div>
+            </div>
+            <div class="meter-labels"><span>High Risk</span><span>Low Risk</span></div>
+            <div class="sub-metrics">
+              <div class="sub-metric">
+                <div class="sub-metric-val val-good">0.8</div>
+                <div class="sub-metric-label">Violent Crime / 1K</div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-metric-val val-good">4.2</div>
+                <div class="sub-metric-label">Property Crime / 1K</div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-metric-val val-good">92%</div>
+                <div class="sub-metric-label">Feel Safe at Night</div>
+              </div>
+            </div>
+            <div class="crime-types">
+              <div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;">Crime Type Breakdown
+                </div>
+                <div class="crime-row" style="margin-bottom:8px;"><span class="crime-label">Theft / Burglary</span>
+                  <div class="crime-bar-wrap">
+                    <div class="crime-bar-fill" style="width:22%;height:6px;background:#f57c00;border-radius:4px"></div>
+                  </div><span class="crime-val">Low</span>
+                </div>
+                <div class="crime-row" style="margin-bottom:8px;"><span class="crime-label">Vehicle Crime</span>
+                  <div class="crime-bar-wrap">
+                    <div class="crime-bar-fill" style="width:15%;height:6px;background:#66bb6a;border-radius:4px"></div>
+                  </div><span class="crime-val">Very Low</span>
+                </div>
+                <div class="crime-row"><span class="crime-label">Violent Crime</span>
+                  <div class="crime-bar-wrap">
+                    <div class="crime-bar-fill" style="width:8%;height:6px;background:#66bb6a;border-radius:4px"></div>
+                  </div><span class="crime-val">Very Low</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;">Source Comparison
+                </div>
+                <div style="font-size:13px;color:var(--text);">📊 Mumbai Police Data (2024)</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px;">Ranked <strong
+                    style="color:var(--good)">#3 safest</strong> neighborhood in South Mumbai out of 42 precincts.</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px;">60% lower crime rate than Mumbai city
+                  average.</div>
+              </div>
+            </div>
+            <div class="index-desc">Data sourced from Mumbai Police Crime Statistics Report 2024, National Crime Records
+              Bureau (NCRB), and resident survey data. Safety index is updated quarterly.</div>
+          </div>
+        </div>
+
+        <!-- AIR QUALITY -->
+        <div class="insight-panel" id="panel-air">
+          <div class="index-card">
+            <div class="index-header">
+              <div class="index-name">Air Quality Index (AQI) — Real-time</div>
+              <span class="index-badge badge-medium">Moderate · AQI 78</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill fill-medium" style="width:52%"></div>
+            </div>
+            <div class="meter-labels"><span>0 — Good</span><span>100 — Moderate</span><span>300+ — Hazardous</span>
+            </div>
+            <div class="sub-metrics">
+              <div class="sub-metric">
+                <div class="sub-metric-val val-medium">78</div>
+                <div class="sub-metric-label">Overall AQI</div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-metric-val val-medium">42 µg</div>
+                <div class="sub-metric-label">PM2.5</div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-metric-val val-good">28 µg</div>
+                <div class="sub-metric-label">PM10</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <div
+                style="background:#fff;border-radius:8px;padding:10px;border:1px solid var(--border);text-align:center;">
+                <div style="font-size:14px;font-weight:700;color:var(--good)">0.04 ppm</div>
+                <div style="font-size:11px;color:var(--muted)">CO Level</div>
+              </div>
+              <div
+                style="background:#fff;border-radius:8px;padding:10px;border:1px solid var(--border);text-align:center;">
+                <div style="font-size:14px;font-weight:700;color:var(--good)">12 ppb</div>
+                <div style="font-size:11px;color:var(--muted)">NO₂</div>
+              </div>
+              <div
+                style="background:#fff;border-radius:8px;padding:10px;border:1px solid var(--border);text-align:center;">
+                <div style="font-size:14px;font-weight:700;color:var(--medium)">38 ppb</div>
+                <div style="font-size:11px;color:var(--muted)">Ozone (O₃)</div>
+              </div>
+            </div>
+            <div
+              style="margin-top:12px;background:#fff3e0;border-radius:8px;padding:12px;font-size:13px;color:#bf360c;">
+              ⚠️ Moderate: Acceptable for most, but sensitive individuals (asthma, elderly) may experience mild effects.
+            </div>
+            <div class="index-desc">AQI measured via CPCB (Central Pollution Control Board) stations at Marine Lines &
+              Mazgaon. Sea-facing properties benefit from coastal breezes that typically reduce PM2.5 by 15–20% compared
+              to inland areas.</div>
+          </div>
+        </div>
+
+        <!-- WATER -->
+        <div class="insight-panel" id="panel-water">
+          <div class="index-card">
+            <div class="index-header">
+              <div class="index-name">Water Quality Index (WQI)</div>
+              <span class="index-badge badge-good">Good · 86/100</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill fill-good" style="width:86%"></div>
+            </div>
+            <div class="meter-labels"><span>Unfit (0)</span><span>Excellent (100)</span></div>
+            <div class="water-grid">
+              <div class="water-item">
+                <div class="water-item-title">pH Level</div>
+                <div class="water-item-val val-good">7.4</div>
+                <div class="water-item-note">Ideal: 6.5 – 8.5 ✅</div>
+              </div>
+              <div class="water-item">
+                <div class="water-item-title">TDS (ppm)</div>
+                <div class="water-item-val val-good">180</div>
+                <div class="water-item-note">WHO limit: 500 ppm ✅</div>
+              </div>
+              <div class="water-item">
+                <div class="water-item-title">Turbidity</div>
+                <div class="water-item-val val-good">0.8 NTU</div>
+                <div class="water-item-note">Limit: 5 NTU ✅</div>
+              </div>
+              <div class="water-item">
+                <div class="water-item-title">Coliform Bacteria</div>
+                <div class="water-item-val val-good">ND</div>
+                <div class="water-item-note">Not Detected ✅</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:10px;">Water Availability &
+                Access</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="background:#e8f5e9;border-radius:8px;padding:12px;">
+                  <div style="font-size:11px;color:var(--muted)">Supply Hours / Day</div>
+                  <div style="font-size:20px;font-weight:700;color:var(--good)">22 hrs</div>
+                  <div style="font-size:11px;color:var(--muted)">Near continuous</div>
+                </div>
+                <div style="background:#e8f5e9;border-radius:8px;padding:12px;">
+                  <div style="font-size:11px;color:var(--muted)">Source</div>
+                  <div style="font-size:16px;font-weight:700;color:var(--good)">MCGM Piped</div>
+                  <div style="font-size:11px;color:var(--muted)">Municipal + Treated</div>
+                </div>
+              </div>
+            </div>
+            <div class="index-desc">Data from MCGM (Brihanmumbai Municipal Corporation) water testing report Q1 2025.
+              South Mumbai premium zones consistently score among the highest for water quality in the city.</div>
+          </div>
+        </div>
+
+        <!-- ACCESSIBILITY -->
+        <div class="insight-panel" id="panel-avail">
+          <div class="index-card">
+            <div class="index-header">
+              <div class="index-name">Livability & Accessibility Score</div>
+              <span class="index-badge badge-good">Excellent · 91/100</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill fill-good" style="width:91%"></div>
+            </div>
+            <div class="meter-labels"><span>Poor</span><span>Average</span><span>Excellent</span></div>
+            <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid var(--border);">
+                <div style="font-size:12px;color:var(--muted)">Walk Score</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                  <div style="font-size:22px;font-weight:700;color:var(--good)">88</div>
+                  <div style="font-size:12px;color:var(--muted)">Very Walkable</div>
+                </div>
+              </div>
+              <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid var(--border);">
+                <div style="font-size:12px;color:var(--muted)">Transit Score</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                  <div style="font-size:22px;font-weight:700;color:var(--medium)">74</div>
+                  <div style="font-size:12px;color:var(--muted)">Excellent Transit</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:10px;">Infrastructure
+                Availability</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>🏥 GVP Hospital</span><span style="color:var(--good);font-weight:600;">0.5 km</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>🏫 Oakridge International</span><span style="color:var(--good);font-weight:600;">1.2 km</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>🛒 Metro Mall / D-Mart</span><span style="color:var(--good);font-weight:600;">0.8 km</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>🏏 ACA-VDCA Stadium</span><span style="color:var(--good);font-weight:600;">1.5 km</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>🏥 Ujjwal Hospital</span><span style="color:var(--good);font-weight:600;">1.2 km</span>
+                </div>
+              </div>
+            </div>
+            <div class="index-desc">Accessibility score combines walk score, public transit access, road connectivity,
+              and proximity to essential services. Altamount Road ranks in the top 5% of Mumbai neighborhoods.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEARBY -->
+      <div class="card">
+        <div class="card-title">Nearby Places</div>
+        <div class="nearby-grid">
+          <div class="nearby-item">
+            <div class="nearby-icon">🏥</div>
+            <div class="nearby-info">
+              <div class="nearby-name">GVP Hospital</div>
+              <div class="nearby-dist">0.5 km · 2 min drive</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🏥</div>
+            <div class="nearby-info">
+              <div class="nearby-name">Ujjwal Hospital</div>
+              <div class="nearby-dist">1.2 km · 5 min</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🛍️</div>
+            <div class="nearby-info">
+              <div class="nearby-name">Metro Mall / Reliance Smart</div>
+              <div class="nearby-dist">1.5 km · 6 min</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🛒</div>
+            <div class="nearby-info">
+              <div class="nearby-name">D-Mart Madhurawada</div>
+              <div class="nearby-dist">0.8 km · 3 min</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🏏</div>
+            <div class="nearby-info">
+              <div class="nearby-name">ACA-VDCA Stadium</div>
+              <div class="nearby-dist">1.5 km · 5 min</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🏖️</div>
+            <div class="nearby-info">
+              <div class="nearby-name">Rushikonda Beach</div>
+              <div class="nearby-dist">4.5 km · 12 min</div>
+            </div>
+          </div>
+          <div class="nearby-item">
+            <div class="nearby-icon">🎓</div>
+            <div class="nearby-info">
+              <div class="nearby-name">GITAM University</div>
+              <div class="nearby-dist">4.0 km · 10 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end left-col -->
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="right-col">
+      <div class="sticky-card">
+
+        <!-- AGENT CARD -->
+        <div class="agent-card">
+          <div class="agent-head">
+            <img class="agent-avatar"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200&h=200"
+              alt="Agent" />
+            <div>
+              <div class="agent-name">Srinivasa Rao</div>
+              <div class="agent-title">Owner / MR Verified</div>
+              <div class="agent-rating">Verified Seller in Madhurawada</div>
+            </div>
+          </div>
+          <button class="contact-btn contact-primary">📞 Call Agent</button>
+          <button class="contact-btn contact-wa">💬 WhatsApp</button>
+          <button class="contact-btn contact-secondary" style="margin-top:0;">📅 Schedule a Visit</button>
+
+          <div style="border-top:1px solid var(--border);margin:18px 0 14px;"></div>
+          <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:12px;">Send an Enquiry</div>
+
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="e.g. Rahul Mehta" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea>I'm interested in this property. Please share more details.</textarea>
+          </div>
+          <button class="form-submit">Send Request →</button>
+        </div>
+
+        <!-- EMI CARD -->
+        <div class="emi-card">
+          <div class="emi-title">💰 EMI Estimator</div>
+          <div class="emi-row"><span>Property Price</span><span>₹45.00 Lac</span></div>
+          <div class="emi-row"><span>Down Payment (20%)</span><span>₹9.00 Lac</span></div>
+          <div class="emi-row"><span>Loan Amount</span><span>₹36 Lac</span></div>
+          <div class="emi-row"><span>Interest Rate</span><span>8.5% p.a.</span></div>
+          <div class="emi-row"><span>Tenure</span><span>15 years</span></div>
+          <div class="emi-total" style="background:var(--primary); color:#fff; font-size: 22px;">EMI ≈ ₹35,942 / month</div>
+          <div class="emi-note">*Indicative estimate. Consult your bank for exact rates.</div>
+        </div>
+
+        <!-- SEARCH AREAS FILTER -->
+        <div class="emi-card">
+          <div class="emi-title">🔍 Explore Vizag Areas</div>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label>Select Locality</label>
+            <select>
+              <option>Madhurawada</option>
+              <option>MVP Colony</option>
+              <option>Seethammadhara</option>
+              <option>Gajuwaka</option>
+              <option>Rushikonda</option>
+              <option>Pendurthi</option>
+              <option>Bheemili</option>
+              <option>Siripuram</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label>Property Type</label>
+            <select>
+              <option>All Types</option>
+              <option>Apartments / Flats</option>
+              <option>Independent Houses</option>
+              <option>Villas</option>
+              <option>Residential Plots</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget</label>
+            <select>
+              <option>Any</option>
+              <option>Under ₹30 Lac</option>
+              <option>₹30 Lac - ₹50 Lac</option>
+              <option>₹50 Lac - ₹1 Cr</option>
+              <option>Above ₹1 Cr</option>
+            </select>
+          </div>
+          <button class="form-submit" style="background: var(--primary);">Search Properties →</button>
+        </div>
+
+        <!-- PRICE TREND -->
+        <div class="emi-card">
+          <div class="emi-title">📈 Price Trend — Altamount Road</div>
+          <div class="price-chart" id="priceChart"></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px;">Avg rate: ₹1.65L – ₹1.92L / sq ft (2020–2025)
+          </div>
+          <div style="font-size:13px;color:var(--good);font-weight:600;margin-top:6px;">↑ 16.4% appreciation in 2 years
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end main -->
+
+  <script>
+    // TAB SWITCHING
+    function switchTab(id, el) {
+      document.querySelectorAll('.insight-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ins-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      el.classList.add('active');
+    }
+
+    // PRICE CHART
+    const prices = [
+      { year: '2020', val: 1.65 },
+      { year: '2021', val: 1.68 },
+      { year: '2022', val: 1.72 },
+      { year: '2023', val: 1.78 },
+      { year: '2024', val: 1.87 },
+      { year: '2025', val: 1.92 },
+    ];
+    const maxVal = Math.max(...prices.map(p => p.val));
+    const chart = document.getElementById('priceChart');
+    prices.forEach(p => {
+      const h = Math.round((p.val / maxVal) * 70);
+      chart.innerHTML += `
+    <div class="price-bar-wrap">
+      <div class="price-bar-val">₹${p.val}L</div>
+      <div class="price-bar" style="height:${h}px"></div>
+      <div class="price-bar-label">${p.year}</div>
+    </div>`;
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR Properties | Search Homes in Vizag</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E3A8A; /* Royal Blue */
+      --secondary: #D4AF37; /* Gold Accent */
+      --primary-light: #EFF6FF;
+      --accent: #10B981; /* Success Green */
+      --dark: #0F172A;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    nav { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 70px; gap: 32px; }
+    .nav-logo { font-size: 24px; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -1px; display: flex; align-items: center; gap: 8px; }
+    .nav-logo span { color: var(--secondary); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 15px; font-weight: 500; transition: var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+    .nav-cta { margin-left: auto; background: var(--primary); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .nav-cta:hover { background: #152c6b; transform: translateY(-1px); }
+
+    /* HERO SEARCH */
+    .hero { background: linear-gradient(rgba(30,58,138,0.8), rgba(30,58,138,0.9)), url('images/srimukha venue.jpg') center/cover; padding: 80px 24px; text-align: center; color: white; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+    .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 40px; }
+    
+    .search-box { max-width: 900px; margin: 0 auto; background: var(--white); padding: 12px; border-radius: 16px; display: flex; gap: 12px; box-shadow: var(--shadow-lg); align-items: center; flex-wrap: wrap; }
+    .search-input { flex: 1; min-width: 200px; padding: 14px 20px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; font-family: inherit; color: var(--text); outline: none; }
+    .search-input:focus { border-color: var(--primary); }
+    .search-btn { background: var(--secondary); color: var(--dark); border: none; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+    .search-btn:hover { background: #c2a033; }
+
+    /* MAIN CONTENT */
+    .container { max-width: 1280px; margin: 40px auto; padding: 0 24px; display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
+
+    /* FILTERS SIDEBAR */
+    .filters { background: var(--white); padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); height: fit-content; position: sticky; top: 90px; }
+    .filters-header { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+    .filters-header span { font-size: 13px; color: var(--primary); cursor: pointer; font-weight: 500; }
+    
+    .filter-group { margin-bottom: 20px; }
+    .filter-label { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 10px; display: block; }
+    
+    .checkbox-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: pointer; }
+    .checkbox-item input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .checkbox-item span { font-size: 14px; color: var(--text); }
+    
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-range input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; outline: none; }
+
+    /* LISTINGS GRID */
+    .listings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .listings-title { font-size: 22px; font-weight: 700; color: var(--dark); }
+    .listings-count { font-size: 14px; color: var(--muted); }
+    .sort-by { padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--white); outline: none; }
+
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+
+    /* PROPERTY CARD */
+    .prop-card { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: var(--transition); text-decoration: none; display: flex; flex-direction: column; cursor: pointer; position: relative;}
+    .prop-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+    
+    .prop-img-wrap { height: 220px; position: relative; overflow: hidden; }
+    .prop-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .prop-card:hover .prop-img { transform: scale(1.05); }
+    
+    .prop-badge { position: absolute; top: 12px; left: 12px; background: var(--secondary); color: var(--dark); padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .prop-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .prop-price { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .prop-title { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.4; }
+    .prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+    
+    .prop-stats { display: flex; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); margin-top: auto; }
+    .prop-stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); font-weight: 500; }
+    .prop-stat span { color: var(--muted); }
+    
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--bg); border-top: 1px solid var(--border); font-size: 13px; }
+    .dealer-info { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--dark); }
+    .contact-btns { display: flex; gap: 8px; }
+    .btn-icon { background: var(--primary-light); color: var(--primary); border: none; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+    .btn-icon:hover { background: var(--primary); color: #fff; }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .hero-title { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">MR <span>PROPERTIES</span></a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Buy</a></li>
+        <li><a href="#">Rent</a></li>
+        <li><a href="#">New Projects</a></li>
+        <li><a href="#">Post Property</a></li>
+      </ul>
+      <button class="nav-cta">My Account</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="hero-title">Find Your Dream Home in Vizag</h1>
+    <p class="hero-subtitle">Discover premium verified properties across top localities</p>
+    
+    <div class="search-box">
+      <select class="search-input" style="max-width: 200px;">
+        <option>Visakhapatnam</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Search by locality, project, or landmark (e.g. Madhurawada)" value="Madhurawada" />
+      <select class="search-input" style="max-width: 180px;">
+        <option>Apartments/Flats</option>
+        <option>Independent House</option>
+        <option>Villa</option>
+        <option>Plots</option>
+      </select>
+      <button class="search-btn">Search</button>
+    </div>
+  </div>
+
+  <div class="container">
+    
+    <!-- SIDEBAR FILTERS -->
+    <aside class="filters">
+      <div class="filters-header">
+        Filters <span>Clear All</span>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Locality in Vizag</span>
+        <label class="checkbox-item"><input type="checkbox" checked> <span>Madhurawada</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>MVP Colony</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>Seethammadhara</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>Rushikonda</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>Gajuwaka</span></label>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Budget (₹)</span>
+        <div class="price-range">
+          <input type="number" placeholder="Min" value="3000000">
+          <span>-</span>
+          <input type="number" placeholder="Max" value="8000000">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">BHK Type</span>
+        <label class="checkbox-item"><input type="checkbox"> <span>1 BHK</span></label>
+        <label class="checkbox-item"><input type="checkbox" checked> <span>2 BHK</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>3 BHK</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>4+ BHK</span></label>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Property Status</span>
+        <label class="checkbox-item"><input type="checkbox" checked> <span>Ready to Move</span></label>
+        <label class="checkbox-item"><input type="checkbox"> <span>Under Construction</span></label>
+      </div>
+    </aside>
+
+    <!-- LISTINGS -->
+    <main>
+      <div class="listings-header">
+        <div>
+          <h2 class="listings-title">Properties for Sale in Madhurawada, Vizag</h2>
+          <div class="listings-count">Showing 2 verified results</div>
+        </div>
+        <select class="sort-by">
+          <option>Relevance</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+        </select>
+      </div>
+
+      <div class="listings-grid">
+        
+        <!-- CARD 1: Srimukha Avenue -->
+        <a href="property-listing.html" class="prop-card">
+          <div class="prop-img-wrap">
+            <span class="prop-badge">Verified</span>
+            <img src="images/srimukha venue.jpg" class="prop-img" alt="Srimukha Avenue">
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">₹45.00 Lac</div>
+            <h3 class="prop-title">2 BHK Flat in Srimukha Avenue</h3>
+            <div class="prop-loc">📍 Srimukha Avenue, Madhurawada, Vizag</div>
+            <div class="prop-stats">
+              <div class="prop-stat">🛏️ 2 <span>Beds</span></div>
+              <div class="prop-stat">🛁 2 <span>Baths</span></div>
+              <div class="prop-stat">📐 1050 <span>Sq.Ft</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="dealer-info">⭐ MR Properties Exclusive</div>
+            <div class="contact-btns">
+              <button class="btn-icon" title="Contact Agent">📞</button>
+              <button class="btn-icon" title="Save Property">🤍</button>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 2: Raja Rajeswari Residency -->
+        <a href="property-listing.html" class="prop-card">
+          <div class="prop-img-wrap">
+            <span class="prop-badge" style="background:var(--primary); color:#fff;">Hot Deal</span>
+            <img src="images/rajeswari-main.jpg" class="prop-img" alt="Raja Rajeswari Residency">
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">₹42.50 Lac</div>
+            <h3 class="prop-title">2 BHK Flat in Raja Rajeswari Residency</h3>
+            <div class="prop-loc">📍 Near IT Hub, Madhurawada, Vizag</div>
+            <div class="prop-stats">
+              <div class="prop-stat">🛏️ 2 <span>Beds</span></div>
+              <div class="prop-stat">🛁 2 <span>Baths</span></div>
+              <div class="prop-stat">📐 1050 <span>Sq.Ft</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="dealer-info">👤 Srinivasa Rao</div>
+            <div class="contact-btns">
+              <button class="btn-icon" title="Contact Agent">📞</button>
+              <button class="btn-icon" title="Save Property">🤍</button>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
